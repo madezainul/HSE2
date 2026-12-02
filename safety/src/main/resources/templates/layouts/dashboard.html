@@ -261,25 +261,25 @@
 										</a>
 									</li>
 									<li>
-										<a href="/training/induction" th:classappend="${title == 'HSE Induction Records' and pageTitle == 'HSE Induction Records' and !pageTitle.contains('List')} ? 'active' : ''">
-											<i th:if="${title == 'HSE Induction Records' and pageTitle == 'HSE Induction Records' and !pageTitle.contains('List')}" class="fas fa-angle-right me-2"></i>
+										<a href="/training/hse-induction" th:classappend="${title == 'HSE Induction Records'} ? 'active' : ''">
+											<i th:if="${title == 'HSE Induction Records'}" class="fas fa-angle-right me-2"></i>
 											<span class="sub-item">HSE Induction</span>
 										</a>
 									</li>
 									<li>
-										<a href="/training/internal-training" th:classappend="${title == 'HSE Internal Training Records'} ? 'active' : ''">
+										<a href="/training/hse-internal-training" th:classappend="${title == 'HSE Internal Training Records'} ? 'active' : ''">
 											<i th:if="${title == 'HSE Internal Training Records'}" class="fas fa-angle-right me-2"></i>
 											<span class="sub-item">HSE Internal Training Records</span>
 										</a>
 									</li>
 									<li>
-										<a href="/training/external-training" th:classappend="${title == 'HSE External Training Records'} ? 'active' : ''">
+										<a href="/training/hse-external-training" th:classappend="${title == 'HSE External Training Records'} ? 'active' : ''">
 											<i th:if="${title == 'HSE External Training Records'}" class="fas fa-angle-right me-2"></i>
 											<span class="sub-item">HSE External Training Records</span>
 										</a>
 									</li>
 									<li>
-										<a href="/training/certification" th:classappend="${title == 'Certification'} ? 'active' : ''">
+										<a href="/training/hse-certification" th:classappend="${title == 'Certification'} ? 'active' : ''">
 											<i th:if="${title == 'Certification'}" class="fas fa-angle-right me-2"></i>
 											<span class="sub-item">Certification</span>
 										</a>

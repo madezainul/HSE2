@@ -201,15 +201,32 @@
 									<small class="text-muted" th:text="${certification.getFormattedFileSize()}"></small>
 								</div>
 							</div>
-							<div class="d-flex gap-2">
-								<a th:href="@{'/file/download/' + ${certification.filePath}}"
-									class="btn btn-sm btn-outline-primary flex-grow-1">
-									<i class="fa fa-download me-1"></i> Download
-								</a>
-								<a th:href="@{'/file/' + ${certification.filePath}}" target="_blank"
-									class="btn btn-sm btn-outline-info flex-grow-1">
-									<i class="fa fa-external-link-alt me-1"></i> Open
-								</a>
+							<div th:with="fname=${#strings.toLowerCase(certification.originalFileName != null ? certification.originalFileName : certification.filePath)}">
+								<!-- Image thumbnail (click to zoom) -->
+								<div th:if="${fname.endsWith('.jpg') or fname.endsWith('.jpeg') or fname.endsWith('.png') or fname.endsWith('.webp')}"
+									class="text-center mb-3">
+									<img th:src="@{/file/{filePath}(filePath=${certification.filePath})}"
+										th:alt="${certification.originalFileName}"
+										th:data-src="@{/file/{filePath}(filePath=${certification.filePath})}"
+										class="img-fluid rounded shadow-sm"
+										style="max-width: 100%; max-height: 300px; object-fit: cover; border: 1px solid #e9ecef; cursor: pointer;"
+										onclick="window.openZoomModal(this)"
+										onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+									<div style="display:none;" class="text-muted small mt-1">
+										<i class="fa fa-exclamation-triangle me-1"></i> Image unavailable
+									</div>
+								</div>
+								<div class="d-flex gap-2">
+									<button th:if="${fname.endsWith('.pdf')}" type="button"
+										class="btn btn-sm btn-outline-info flex-grow-1"
+										th:onclick="|openPdfModal('@{/file/{filePath}(filePath=${certification.filePath})}')|">
+										<i class="fa fa-eye me-1"></i> View
+									</button>
+									<a th:href="@{/file/download/{filePath}(filePath=${certification.filePath})}"
+										class="btn btn-sm btn-outline-primary flex-grow-1">
+										<i class="fa fa-download me-1"></i> Download
+									</a>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -224,9 +241,60 @@
 				</div>
 			</div>
 		</div>
+
+		<!-- Image Zoom Modal -->
+		<div class="modal fade" id="imageZoomModal" tabindex="-1" aria-labelledby="imageZoomModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-fullscreen">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="imageZoomModalLabel">Image Preview</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body text-center d-flex align-items-center justify-content-center"
+						style="height: calc(100vh - 60px);">
+						<img id="zoomedImage" src="" alt="Zoomed Image"
+							style="max-width: 95%; max-height: 95%; object-fit: contain;">
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Document Preview Modal -->
+		<div class="modal fade" id="pdfViewerModal" tabindex="-1" aria-labelledby="pdfViewerModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-xl modal-dialog-centered">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="pdfViewerModalLabel">Document Preview</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body p-0">
+						<iframe id="pdfViewerFrame" src="" style="width: 100%; height: 80vh; border: none;"></iframe>
+					</div>
+				</div>
+			</div>
+		</div>
 	</div>
 
 	<th:block layout:fragment="scripts">
+
+		<script>
+			window.openPdfModal = function (url) {
+				document.getElementById('pdfViewerFrame').src = url;
+				new bootstrap.Modal(document.getElementById('pdfViewerModal')).show();
+			};
+			window.openZoomModal = function (img) {
+				document.getElementById('zoomedImage').src = img.getAttribute('data-src') || img.src;
+				new bootstrap.Modal(document.getElementById('imageZoomModal')).show();
+			};
+			document.addEventListener('DOMContentLoaded', function () {
+				const pdfModal = document.getElementById('pdfViewerModal');
+				if (pdfModal) {
+					pdfModal.addEventListener('hidden.bs.modal', function () {
+						document.getElementById('pdfViewerFrame').src = '';
+					});
+				}
+			});
+		</script>
 		<script>
 			function deleteCertification(event) {
 				event.preventDefault();

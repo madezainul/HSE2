@@ -34,28 +34,6 @@ public class TrainingController {
     private final HseExternalTrainingService externalTrainingService;
     private final HseCertificationService certificationService;
 
-    @GetMapping("/external-training")
-    public String externalTraining(Model model) {
-        log.info("Viewing HSE External Training page");
-
-        try {
-            // Fetch recent records (last 5)
-            Pageable recentPageable = PageRequest.of(0, 5, Sort.by(Sort.Direction.DESC, "createdAt"));
-            Page<HseExternalTraining> recentRecords = externalTrainingService.findAll(recentPageable);
-
-            model.addAttribute("title", "HSE External Training Records");
-            model.addAttribute("pageTitle", "HSE External Training Records");
-            model.addAttribute("recentRecords", recentRecords.getContent());
-
-            log.info("HSE External Training dashboard loaded");
-        } catch (Exception e) {
-            log.error("Error loading HSE External Training dashboard", e);
-            model.addAttribute("recentRecords", java.util.Collections.emptyList());
-        }
-
-        return "training/external-training";
-    }
-
     @GetMapping("/hse-external-training")
     public String hseExternalTraining(
             @RequestParam(defaultValue = "0") int page,
@@ -95,28 +73,6 @@ public class TrainingController {
         return "external-training/detail";
     }
 
-    @GetMapping("/certification")
-    public String certification(Model model) {
-        log.info("Viewing Certification page");
-
-        try {
-            // Fetch recent records (last 5)
-            Pageable recentPageable = PageRequest.of(0, 5, Sort.by(Sort.Direction.DESC, "createdAt"));
-            Page<HseCertification> recentRecords = certificationService.findAll(recentPageable);
-
-            model.addAttribute("title", "Certification");
-            model.addAttribute("pageTitle", "Certification Records");
-            model.addAttribute("recentRecords", recentRecords.getContent());
-
-            log.info("Certification dashboard loaded");
-        } catch (Exception e) {
-            log.error("Error loading Certification dashboard", e);
-            model.addAttribute("recentRecords", java.util.Collections.emptyList());
-        }
-
-        return "training/certification";
-    }
-
     @GetMapping("/hse-certification")
     public String hseCertification(
             @RequestParam(defaultValue = "0") int page,
@@ -154,50 +110,6 @@ public class TrainingController {
         model.addAttribute("certification", certification);
 
         return "certification/detail";
-    }
-
-    @GetMapping("/induction")
-    public String induction(Model model) {
-        log.info("Viewing HSE Induction page");
-
-        try {
-            // Fetch recent records (last 5)
-            Pageable recentPageable = PageRequest.of(0, 5, Sort.by(Sort.Direction.DESC, "createdAt"));
-            Page<HseInduction> recentRecords = trainingService.findAll(recentPageable);
-
-            model.addAttribute("title", "HSE Induction Records");
-            model.addAttribute("pageTitle", "HSE Induction Records");
-            model.addAttribute("recentRecords", recentRecords.getContent());
-
-            log.info("HSE Induction dashboard loaded");
-        } catch (Exception e) {
-            log.error("Error loading HSE Induction dashboard", e);
-            model.addAttribute("recentRecords", java.util.Collections.emptyList());
-        }
-
-        return "training/induction";
-    }
-
-    @GetMapping("/internal-training")
-    public String internalTraining(Model model) {
-        log.info("Viewing HSE Internal Training page");
-
-        try {
-            // Fetch recent records (last 5)
-            Pageable recentPageable = PageRequest.of(0, 5, Sort.by(Sort.Direction.DESC, "createdAt"));
-            Page<HseInternalTraining> recentRecords = internalTrainingService.findAll(recentPageable);
-
-            model.addAttribute("title", "HSE Internal Training Records");
-            model.addAttribute("pageTitle", "HSE Internal Training Records");
-            model.addAttribute("recentRecords", recentRecords.getContent());
-
-            log.info("HSE Internal Training dashboard loaded");
-        } catch (Exception e) {
-            log.error("Error loading HSE Internal Training dashboard", e);
-            model.addAttribute("recentRecords", java.util.Collections.emptyList());
-        }
-
-        return "training/internal-training";
     }
 
     @GetMapping("/hse-induction")

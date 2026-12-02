@@ -76,10 +76,10 @@ class PageRenderingTest {
     static Stream<String> listPages() {
         return Stream.of(
                 "/", "/incident", "/observation", "/training/toolbox",
-                "/training/induction", "/training/hse-induction",
-                "/training/internal-training", "/training/hse-internal-training",
-                "/training/external-training", "/training/hse-external-training",
-                "/training/certification", "/training/hse-certification",
+                "/training/hse-induction",
+                "/training/hse-internal-training",
+                "/training/hse-external-training",
+                "/training/hse-certification",
                 "/inspection/fire-safety", "/inspection/environment", "/inspection/first-aid",
                 "/inspection/spill-kit", "/inspection/daily", "/inspection/other",
                 "/documents/risk-assessment", "/documents/work-instruction",
@@ -336,10 +336,6 @@ class PageRenderingTest {
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         assertThat(list).contains(rec.getCode());
 
-        String recent = mockMvc.perform(get("/training/induction").with(asAdmin))
-                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        assertThat(recent).contains("HSE Induction");
-
         String detail = mockMvc.perform(get("/training/hse-induction/" + rec.getCode()).with(asAdmin))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         assertThat(detail).contains(rec.getCode()).contains("Trainee One");
@@ -363,6 +359,8 @@ class PageRenderingTest {
         String html = mockMvc.perform(get("/training/hse-induction/" + rec.getCode()).with(asAdmin))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         assertThat(html).contains("some_file.pdf");
+        assertThat(html).contains("openPdfModal(&#39;/file/hse-induction/documents/some_file.pdf&#39;)");
+        assertThat(html).contains("/file/download/hse-induction/documents/some_file.pdf");
         assertThat(html).contains(admin.getUsername());
     }
 
@@ -373,8 +371,6 @@ class PageRenderingTest {
         String list = mockMvc.perform(get("/training/hse-internal-training?size=100").with(asAdmin))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         assertThat(list).contains(rec.getCode());
-
-        mockMvc.perform(get("/training/internal-training").with(asAdmin)).andExpect(status().isOk());
 
         String detail = mockMvc.perform(get("/training/hse-internal-training/" + rec.getCode()).with(asAdmin))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
@@ -388,8 +384,6 @@ class PageRenderingTest {
         String list = mockMvc.perform(get("/training/hse-external-training?size=100").with(asAdmin))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         assertThat(list).contains(rec.getCode());
-
-        mockMvc.perform(get("/training/external-training").with(asAdmin)).andExpect(status().isOk());
 
         String detail = mockMvc.perform(get("/training/hse-external-training/" + rec.getCode()).with(asAdmin))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
@@ -406,8 +400,6 @@ class PageRenderingTest {
         String list = mockMvc.perform(get("/training/hse-certification?size=100").with(asAdmin))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
         assertThat(list).contains("Expired").contains("Expiring Soon").contains("Valid").contains("No Expiry");
-
-        mockMvc.perform(get("/training/certification").with(asAdmin)).andExpect(status().isOk());
 
         String detail = mockMvc.perform(get("/training/hse-certification/" + expired.getCode()).with(asAdmin))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();

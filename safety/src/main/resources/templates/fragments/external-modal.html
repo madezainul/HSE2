@@ -151,9 +151,7 @@
 				</form>
 			</div>
 		</div>
-	</div>
-
-	<!-- Script for External Training Modal File Upload and Form Submission -->
+	<!-- Script: must stay INSIDE the th:fragment div, otherwise th:replace drops it -->
 	<script>
 		document.addEventListener('DOMContentLoaded', function () {
 			const modal = document.getElementById('addExternalModal');
@@ -195,6 +193,9 @@
 			// Click to upload
 			fileUploadArea.addEventListener('click', function () {
 				fileInput.click();
+			});
+			fileInput.addEventListener('click', function (e) {
+				e.stopPropagation();
 			});
 
 			// Drag and drop
@@ -317,11 +318,14 @@
 				submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i> Saving...';
 
 				// Send to API
+				const csrfToken = document.querySelector('meta[name="_csrf"]')?.getAttribute('content');
+				const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.getAttribute('content');
+				const headers = {};
+				if (csrfToken && csrfHeader) headers[csrfHeader] = csrfToken;
+
 				fetch('/api/hse-external-training', {
 					method: 'POST',
-					headers: {
-						'X-CSRF-TOKEN': document.querySelector('meta[name="_csrf"]')?.getAttribute('content')
-					},
+					headers: headers,
 					body: formData
 				})
 				.then(response => {
@@ -384,6 +388,7 @@
 			}
 		});
 	</script>
+	</div>
 
 </body>
 
